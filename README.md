@@ -1,6 +1,6 @@
 # Thiệp cưới online (trang tĩnh, chạy trên GitHub Pages)
 
-Trang một cột, chủ đề chữ Hỷ, tre xanh, sen hồng. Có hai bản: mời khách nhà trai và mời khách nhà gái. Không cần build, không có thư viện ngoài.
+Trang một cột, chủ đề phong bì xanh rêu và hoa cúc trắng. Có hai bản: mời khách nhà trai và mời khách nhà gái. Không cần build, không có thư viện ngoài.
 
 ## Cấu trúc
 
@@ -36,6 +36,8 @@ Mở `config.js`:
 - `sides.<bên>.venue.mapQuery`: chuỗi tìm trên Google Maps. Dùng tên địa điểm thật hoặc toạ độ `"vĩ độ,kinh độ"` để ghim chính xác.
 - `gallery`: danh sách đường dẫn ảnh, ví dụ `["images/1.jpg", "images/2.jpg"]`. Nên nén ảnh xuống dưới 300 KB mỗi tấm. Để `[]` thì mục Ảnh cưới tự ẩn.
 - `music`: tên file nhạc đặt cạnh các file html, ví dụ `"music.mp3"`. Để `""` thì không có nút nhạc.
+- `photos`: ảnh tuỳ chọn cho phong bì ở màn đầu (`envelope`, hai ảnh dọc), ô cạnh lịch tháng (`calendar`) và chân dung trong lời mời (`bride`, `groom`, cần đủ cả hai). Để `""` thì thiệp dùng hình vẽ thay thế.
+- `quote`: câu trích ngắn dưới tên hai người; `monogram`: chữ lồng trên con dấu phong bì (để trống thì lấy chữ cái đầu của hai tên).
 - Mời đích danh: thêm `?to=` vào link, ví dụ `.../nha-gai.html?to=Chú+Thím+Ba`.
 
 Ảnh xem trước khi dán link vào Zalo/Messenger lấy từ các thẻ `<meta>` đầu mỗi file html (các ứng dụng này không chạy JavaScript), nên phải sửa tay cho khớp `config.js`. `og:image` phải là URL đầy đủ, ảnh 1200×630. Hai ảnh `images/share-*.jpg` có sẵn tên và ngày in cứng trong ảnh: đổi tên hoặc ngày thì phải làm lại ảnh.

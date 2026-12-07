@@ -42,5 +42,17 @@ window.INVITE = {
   // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Ảnh đầu tiên hiển thị lớn. Để [] thì mục Ảnh cưới tự ẩn.
   gallery: [],
 
+  /* Ảnh tuỳ chọn, đường dẫn tính từ thư mục gốc, ví dụ "images/co-dau.jpg". Để "" thì thiệp dùng hình vẽ thay thế.
+     - envelope: hai ảnh dọc ló ra khỏi phong bì ở màn đầu.
+     - calendar: ảnh dọc cạnh lịch tháng (thay cho ô ngày lớn).
+     - bride, groom: ảnh chân dung cô dâu, chú rể trong phần lời mời (cần đủ cả hai mới hiện). */
+  photos: { envelope: ["", ""], calendar: "", bride: "", groom: "" },
+
+  // Câu trích ngắn dưới tên hai người (xuống dòng bằng \n). Để "" nếu không dùng.
+  quote: "",
+
+  // Chữ lồng trên con dấu phong bì. Để "" thì tự lấy chữ cái đầu của hai tên, ví dụ "H L".
+  monogram: "",
+
   closing: "Rất hân hạnh được đón tiếp!"
 };
