@@ -72,5 +72,5 @@ window.INVITE = {
   /* Mục "Xác nhận tham dự" ở cuối thiệp. Dán vào đây URL web app Google Apps Script (kết thúc bằng /exec, xem README.md);
      mỗi lần khách gửi sẽ thêm một dòng vào Google Sheet của bạn.
      Để "" thì mục này KHÔNG hiện trên trang thật (chỉ hiện khi mở file trên máy để xem thử), vì chưa có nơi nhận dữ liệu. */
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyVC0ewIOxFfmrnbU4IXjSvDmVJGpR5prIbgsSpwiBf5Z-16wOY_MNLy2nfQlQYeYTw/exec"
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyDsLElIlX5v971nFZ2EY7RbH0QFb10u-wYu6g1pkIOi8ZbjiZJ8MDe0yCNFOGeuaS6/exec"
 };
