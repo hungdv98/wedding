@@ -70,7 +70,39 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
+## Xác nhận tham dự (Google Sheet)
+
+GitHub Pages chỉ phục vụ file tĩnh, không lưu được dữ liệu. Mục "Xác nhận tham dự" gửi mỗi lượt xác nhận tới một web app Google Apps Script, web app này ghi thêm một dòng vào Google Sheet của bạn. Khi `rsvpEndpoint` trong `config.js` còn rỗng, mục này không hiện trên trang thật.
+
+1. Tạo một Google Sheet mới.
+2. Trong Sheet: Extensions → Apps Script, xoá mã mẫu, dán đoạn mã dưới, bấm Save.
+3. Deploy → New deployment → chọn loại Web app → Execute as: Me, Who has access: Anyone → Deploy, cấp quyền khi được hỏi.
+4. Chép URL kết thúc bằng `/exec` vào `rsvpEndpoint` trong `config.js`, commit và push.
+5. Gửi thử một lượt từ trang thật và kiểm tra dòng mới trong trang tính `rsvp`.
+
+```js
+// Chặn công thức (=, +, -, @) để ô không bị Sheets thực thi, và cắt độ dài.
+function clean(v, max) {
+  const s = String(v == null ? '' : v).slice(0, max);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('rsvp') || ss.insertSheet('rsvp');
+  if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Bản thiệp', 'Họ và tên', 'Tham dự', 'Số người']);
+  sh.appendRow([new Date(), clean(d.side, 20), clean(d.name, 60), d.attend === 'yes' ? 'Có' : 'Không',
+                Math.min(10, Math.max(0, Number(d.guests) || 0))]);
+  return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+Mỗi lần sửa mã Apps Script phải tạo phiên bản mới (Manage deployments → Edit → New version) thì thay đổi mới có hiệu lực.
+
 ## Giới hạn và rủi ro
+
+- URL Apps Script nằm công khai trong `config.js`, không xác thực: ai có URL cũng gửi được dữ liệu rác vào Sheet. Trang chỉ có bẫy bot đơn giản (ô ẩn); mã Apps Script giới hạn độ dài và chặn công thức. Khách có thể gửi nhiều lần, mỗi lần là một dòng.
 
 - Hai bản nằm chung một site: khách nhà trai đổi tên file trên thanh địa chỉ là xem được bản nhà gái và ngược lại. Nếu cần tách hẳn, dùng hai repository.
 - Repository public nghĩa là `config.js` (tên bố mẹ, địa chỉ tư gia) và ảnh ai cũng đọc được. Tham số `?to=` hiển thị bất kỳ tên nào người ta gõ vào link.

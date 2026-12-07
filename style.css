@@ -165,9 +165,30 @@ h1:focus{outline:none}
 .album button:hover img{transform:scale(1.04)}
 
 /* Lời kết */
-.end{margin-top:40px;padding:56px 26px 70px}
+.end{margin-top:40px;padding:56px 26px 60px}
 .end .wish{font:500 italic 19px/1.6 var(--disp);text-wrap:balance}
 .end .script{margin-top:14px;font-size:clamp(44px,13.5vw,56px);color:var(--maroon);text-wrap:balance}
+
+/* Xác nhận tham dự */
+.rsvp{margin-top:0;padding-bottom:48px}
+.rsvp-card{max-width:360px;margin:0 auto;padding:22px 20px 20px;border-radius:6px;background:#fff;box-shadow:0 6px 28px rgba(99,23,43,.16);text-align:left}
+.rsvp-card h2{margin-bottom:16px;font:700 24px/1.25 var(--disp);text-align:center}
+.fld{display:block;min-width:0;margin:0 0 16px;padding:0;border:0;font-size:15px;font-weight:500}
+.fld legend{padding:0;margin-bottom:2px}
+.fld > input,.fld select{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 12px;border:1px solid #CDB6BC;border-radius:6px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--sans)}
+.fld > input::placeholder{color:#857A7D}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-weight:400;line-height:1.45}
+.opt input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--maroon)}
+.send{display:block;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--maroon);color:#fff;font:700 16px/1.2 var(--sans);transition:background .2s}
+.send:hover{background:#7C2222}
+.send[disabled]{opacity:.65;cursor:default}
+.rsvp-msg{margin-top:10px;font-size:14px;font-weight:500;color:var(--maroon);text-align:center}
+.rsvp-msg:empty{display:none}
+.rsvp-note{margin-bottom:14px;padding:8px 10px;border:1px dashed #B98A2E;border-radius:6px;background:#FFF6DC;font-size:13px;line-height:1.5}
+.rsvp-card.done{text-align:center}
+.rsvp-card.done p{margin-bottom:16px}
+.rsvp-card.done:focus{outline:none}
+.hp{position:absolute;left:-9999px}
 
 /* ---------- Nhạc, xem ảnh ---------- */
 .music{position:fixed;z-index:20;top:14px;right:max(14px,calc(50% - var(--w)/2 + 14px));width:44px;height:44px;border-radius:50%;

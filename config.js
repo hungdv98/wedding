@@ -43,7 +43,7 @@ window.INVITE = {
   // Album ảnh cưới: hai ảnh một hàng, theo đúng thứ tự liệt kê. Để [] thì mục Album tự ẩn.
   gallery: [
     "images/web/DSC00950.jpg", "images/web/DSC01134.jpg",   // hàng 1
-    "images/web/DSC00480.jpg", "images/web/DSC00571.jpg",   // hàng 2
+    "images/web/DSC00481.jpg", "images/web/DSC00571.jpg",   // hàng 2
     "images/web/DSC09672.jpg", "images/web/DSC09708.jpg"    // hàng 3
   ],
 
@@ -67,5 +67,10 @@ window.INVITE = {
   // Chữ lồng trong ô vòm khi chưa có ảnh chính. Để "" thì tự lấy chữ cái đầu của hai tên, ví dụ "H & L".
   monogram: "",
 
-  closing: "Rất hân hạnh được đón tiếp!"
+  closing: "Rất hân hạnh được đón tiếp!",
+
+  /* Mục "Xác nhận tham dự" ở cuối thiệp. Dán vào đây URL web app Google Apps Script (kết thúc bằng /exec, xem README.md);
+     mỗi lần khách gửi sẽ thêm một dòng vào Google Sheet của bạn.
+     Để "" thì mục này KHÔNG hiện trên trang thật (chỉ hiện khi mở file trên máy để xem thử), vì chưa có nơi nhận dữ liệu. */
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyVC0ewIOxFfmrnbU4IXjSvDmVJGpR5prIbgsSpwiBf5Z-16wOY_MNLy2nfQlQYeYTw/exec"
 };

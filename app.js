@@ -94,6 +94,22 @@ var PAGE = ''
 +     '<p class="wish">Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi</p>'
 +     '<p class="script" data-t="closing"></p>'
 +   '</section>'
++   '<section class="sec rsvp" id="rsvp" hidden>'
++     '<form class="rsvp-card" id="rsvp-form">'
++       '<h2>Xác nhận tham dự</h2>'
++       '<p class="rsvp-note" id="rsvp-note" hidden></p>'
++       '<label class="fld">Họ và tên<input name="name" required maxlength="60" autocomplete="name" placeholder="Nhập tên của bạn"></label>'
++       '<fieldset class="fld"><legend>Bạn sẽ tham dự chứ?</legend>'
++         '<label class="opt"><input type="radio" name="attend" value="yes" checked>Có, tôi sẽ tham dự</label>'
++         '<label class="opt"><input type="radio" name="attend" value="no">Tôi bận, rất tiếc không thể tham dự</label>'
++       '</fieldset>'
++       '<label class="fld" id="rsvp-count">Số lượng người tham dự<select name="guests" required><option value="">Chọn số người tham dự</option></select></label>'
++       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
++       '<button class="send" type="submit">Gửi xác nhận</button>'
++       '<p class="rsvp-msg" id="rsvp-msg" role="status" aria-live="polite"></p>'
++     '</form>'
++     '<div class="rsvp-card done" id="rsvp-done" tabindex="-1" hidden><h2>Đã gửi xác nhận</h2><p id="rsvp-thanks"></p><button class="tag" type="button" id="rsvp-again">Sửa xác nhận</button></div>'
++   '</section>'
 + '</main>'
 + '<dialog class="box" id="box" aria-label="Xem ảnh">'
 +   '<button class="x" type="button" data-close aria-label="Đóng">×</button>'
@@ -227,6 +243,36 @@ var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/><
 var q = encodeURIComponent(S.venue.mapQuery || venueFlat + ", " + S.venue.address);
 $("#map").src = "https://maps.google.com/maps?q=" + q + "&z=15&ie=UTF8&output=embed";
 $("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+
+/* ---------- Xác nhận tham dự: gửi JSON tới rsvpEndpoint (Google Apps Script ghi vào Google Sheet) ---------- */
+(function(){
+  var sec = $("#rsvp"), form = $("#rsvp-form"), msg = $("#rsvp-msg"), done = $("#rsvp-done"), btn = $(".send", form), url = String(C.rsvpEndpoint || "").trim();
+  var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  /* Chưa có nơi nhận dữ liệu thì không hiện form trên trang thật: khách sẽ tưởng đã xác nhận trong khi không ai nhận được. */
+  if(!url && !local) return;
+  sec.hidden = false;
+  if(!url){ var note = $("#rsvp-note"); note.hidden = false; note.textContent = "Bản xem thử: chưa điền rsvpEndpoint trong config.js nên form chưa gửi đi đâu, và mục này đang ẩn trên trang thật."; }
+  var sel = form.elements.guests, count = $("#rsvp-count"), i;
+  for(i = 1; i <= 10; i++) sel.appendChild(el("option", "", i));
+  if(new URLSearchParams(location.search).get("to")) form.elements.name.value = guest;
+  $$("[name=attend]", form).forEach(function(r){ r.addEventListener("change", function(){ var yes = form.elements.attend.value === "yes"; count.hidden = !yes; sel.required = yes; }); });
+  form.addEventListener("submit", function(e){ e.preventDefault(); if(form.elements.website.value) return;
+    var name = form.elements.name.value.trim(), yes = form.elements.attend.value === "yes";
+    if(!name){ form.elements.name.focus(); return; }
+    if(!url){ msg.textContent = "Chưa gửi đi: thiếu rsvpEndpoint trong config.js."; return; }
+    var data = { type: "rsvp", side: C.families[sideKey].label, name: name.slice(0, 60), attend: yes ? "yes" : "no", guests: yes ? +sel.value : 0 };
+    btn.disabled = true; btn.textContent = "Đang gửi…"; msg.textContent = "";
+    /* text/plain để trình duyệt không gửi yêu cầu preflight mà Apps Script không trả lời */
+    fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(){ form.hidden = true; done.hidden = false;
+        $("#rsvp-thanks").textContent = yes ? "Cảm ơn " + name + ". Hẹn gặp tại buổi lễ!" : "Cảm ơn " + name + " đã báo tin. Rất tiếc vì không được đón tiếp.";
+        done.focus({ preventScroll: true }); },
+        function(){ msg.textContent = "Chưa gửi được. Kiểm tra kết nối mạng rồi bấm gửi lại."; })
+      .then(function(){ btn.disabled = false; btn.textContent = "Gửi xác nhận"; });
+  });
+  $("#rsvp-again").addEventListener("click", function(){ done.hidden = true; form.hidden = false; form.elements.name.focus(); });
+})();
 
 /* ---------- Bìa và nhạc ---------- */
 var cover = $("#cover"), card = $("#card"), bgm = $("#bgm"), musicBtn = $("#music"), wasPlaying = false;
