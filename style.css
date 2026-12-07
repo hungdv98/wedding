@@ -8,7 +8,8 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:#22392A;color:var(--ink);font:500 18px/1.6 var(--serif)}
+/* lining-nums: chữ số kiểu cổ mặc định của Cormorant làm số 1 trông như chữ "ı" */
+body{margin:0;background:#22392A;color:var(--ink);font:500 18px/1.6 var(--serif);font-variant-numeric:lining-nums}
 body.locked{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
@@ -83,10 +84,10 @@ h1:focus{outline:none}
 .cue svg{width:26px;height:26px;animation:nudge 2.2s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 
-.fams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 -12px}
 .fams h3{margin:0 0 8px;font:600 23px/1.2 var(--serif);color:var(--bamboo)}
-.fams p{margin:0;font-size:17px;line-height:1.5}
-.fams .addr{margin-top:6px;font-style:italic;font-size:16px;opacity:.85}
+.fams p{margin:0;font-size:clamp(15px,4.4vw,17px);line-height:1.5;white-space:nowrap}
+.fams .addr{margin-top:6px;font-style:italic;font-size:16px;opacity:.85;white-space:normal;text-wrap:balance}
 
 .pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:24px 0 28px}
 .pair strong{display:block;font:600 28px/1.2 var(--serif);color:var(--bamboo)}
@@ -114,16 +115,12 @@ h1:focus{outline:none}
 .btn:hover{background:#3d6a42}
 .btn.ghost{background:transparent;color:var(--bamboo)}
 .btn.ghost:hover{background:rgba(47,82,51,.08)}
-.note{margin:12px 0 0;font-size:15px;font-style:italic;opacity:.8}
 
 .album{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:20px}
 .album button{padding:0;border:0;background:var(--paper-2);aspect-ratio:3/4;overflow:hidden;border-radius:2px}
 .album button:first-child{grid-column:1/-1;aspect-ratio:4/3}
 .album img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .album button:hover img{transform:scale(1.03)}
-.album .ph{display:grid;place-items:center;aspect-ratio:3/4;border-radius:2px;background:linear-gradient(160deg,var(--lotus-pale),var(--paper-2))}
-.album .ph:first-child{grid-column:1/-1;aspect-ratio:4/3}
-.album .ph svg{width:46%;opacity:.55}
 
 .end{padding-bottom:0}
 .end p{margin:0 auto;max-width:9em;font:600 36px/1.25 var(--script);color:var(--bamboo)}

@@ -66,7 +66,6 @@ var PAGE = ''
 +     '<h2 class="h">Ảnh cưới</h2>'
 +     '<p class="lead" data-t="coupleLine"></p>'
 +     '<div class="album" id="album"></div>'
-+     '<p class="note" id="album-note" hidden>Chưa có ảnh. Thêm đường dẫn ảnh vào mục gallery trong config.js.</p>'
 +   '</section>'
 +   '<section class="sec end">__RULE__'
 +     '<p data-t="closing"></p>'
@@ -201,8 +200,8 @@ function petals(){ if(reduced) return;
 var pics = C.gallery || [], album = $("#album"), cur = 0, box = $("#box"), x0 = null, swiped = false;
 function show(i){ cur = (i + pics.length) % pics.length; $("#box-img").src = pics[cur]; $("#box-img").alt = "Ảnh cưới " + (cur + 1);
   $("#box-count").textContent = (cur + 1) + " / " + pics.length; new Image().src = pics[(cur + 1) % pics.length]; }
-if(!pics.length){ $("#album-note").hidden = false;
-  for(var j = 0; j < 5; j++){ var ph = el("div", "ph"); ph.innerHTML = '<svg viewBox="0 0 200 124" aria-hidden="true"><use href="#lotus"/></svg>'; album.appendChild(ph); } }
+/* Chưa có ảnh trong config.js thì ẩn cả mục Ảnh cưới */
+if(!pics.length) album.closest("section").hidden = true;
 pics.forEach(function(src, i){ var b = el("button"), im = el("img"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
   im.src = src; im.alt = "Ảnh cưới " + (i + 1); im.loading = "lazy"; im.decoding = "async"; b.appendChild(im);
   b.addEventListener("click", function(){ show(i); box.showModal(); }); album.appendChild(b); });

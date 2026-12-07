@@ -36,10 +36,10 @@ window.INVITE = {
   // Tên khách mặc định. Gửi riêng từng người bằng link: .../nha-trai.html?to=Anh+Nam
   defaultGuest: "Bạn & người thương",
 
-  // Đặt file nhạc cạnh các file html. Để "" nếu không dùng nhạc.
-  music: "music.mp3",
+  // Nhạc nền: đặt file cạnh các file html rồi ghi tên vào đây, ví dụ "music.mp3". Để "" nếu không dùng nhạc.
+  music: "",
 
-  // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Ảnh đầu tiên hiển thị lớn.
+  // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Ảnh đầu tiên hiển thị lớn. Để [] thì mục Ảnh cưới tự ẩn.
   gallery: [],
 
   closing: "Rất hân hạnh được đón tiếp!"

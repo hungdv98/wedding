@@ -11,11 +11,10 @@ index.html      chỉ chuyển hướng sang nha-trai.html
 config.js       toàn bộ nội dung, dùng chung cho cả hai bản
 app.js          khung trang + mã xử lý, dùng chung
 style.css       giao diện, dùng chung
-music.mp3       nhạc nền (tự thêm; không có file thì nút nhạc tự ẩn)
-images/         ảnh cưới và ảnh xem trước khi chia sẻ (tự thêm)
+images/         share-nha-trai.jpg, share-nha-gai.jpg (ảnh xem trước khi chia sẻ) và ảnh cưới tự thêm
 ```
 
-Hai file html chỉ khác nhau ở `data-side` và 4 thẻ `<meta>` chia sẻ. Mọi thứ còn lại sửa một lần là cả hai bản cùng đổi.
+Hai file html chỉ khác nhau ở `data-side` và các thẻ `<meta>` chia sẻ. Mọi thứ còn lại sửa một lần là cả hai bản cùng đổi.
 
 ## Hai bản khác nhau ở đâu
 
@@ -35,10 +34,11 @@ Mở `config.js`:
 - `sides.<bên>.event.datetime`: giờ Việt Nam, dạng `2026-12-27T16:30:00+07:00`. Thứ trong tuần, lịch tháng và ngày âm lịch được tính từ giá trị này. Muốn tự ghi ngày âm thì điền `lunarText`.
 - `sides.<bên>.event.hours`: thời lượng dự kiến, dùng cho nút "Lưu vào lịch".
 - `sides.<bên>.venue.mapQuery`: chuỗi tìm trên Google Maps. Dùng tên địa điểm thật hoặc toạ độ `"vĩ độ,kinh độ"` để ghim chính xác.
-- `gallery`: danh sách đường dẫn ảnh, ví dụ `["images/1.jpg", "images/2.jpg"]`. Nên nén ảnh xuống dưới 300 KB mỗi tấm.
+- `gallery`: danh sách đường dẫn ảnh, ví dụ `["images/1.jpg", "images/2.jpg"]`. Nên nén ảnh xuống dưới 300 KB mỗi tấm. Để `[]` thì mục Ảnh cưới tự ẩn.
+- `music`: tên file nhạc đặt cạnh các file html, ví dụ `"music.mp3"`. Để `""` thì không có nút nhạc.
 - Mời đích danh: thêm `?to=` vào link, ví dụ `.../nha-gai.html?to=Chú+Thím+Ba`.
 
-Ảnh xem trước khi dán link vào Zalo/Messenger lấy từ 4 thẻ `<meta>` đầu mỗi file html (các ứng dụng này không chạy JavaScript), nên phải sửa tay cho khớp `config.js`. `og:image` nên là URL đầy đủ, ảnh khoảng 1200×630.
+Ảnh xem trước khi dán link vào Zalo/Messenger lấy từ các thẻ `<meta>` đầu mỗi file html (các ứng dụng này không chạy JavaScript), nên phải sửa tay cho khớp `config.js`. `og:image` phải là URL đầy đủ, ảnh 1200×630. Hai ảnh `images/share-*.jpg` có sẵn tên và ngày in cứng trong ảnh: đổi tên hoặc ngày thì phải làm lại ảnh.
 
 ## Xem thử trên máy
 
