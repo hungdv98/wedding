@@ -40,8 +40,12 @@ window.INVITE = {
   // Nhạc nền: đặt file cạnh các file html rồi ghi tên vào đây, ví dụ "music.mp3". Để "" nếu không dùng nhạc.
   music: "",
 
-  // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Để [] thì mục Album tự ẩn.
-  gallery: [],
+  // Album ảnh cưới: hai ảnh một hàng, theo đúng thứ tự liệt kê. Để [] thì mục Album tự ẩn.
+  gallery: [
+    "images/web/DSC00950.jpg", "images/web/DSC01134.jpg",   // hàng 1
+    "images/web/DSC00480.jpg", "images/web/DSC00571.jpg",   // hàng 2
+    "images/web/DSC09672.jpg", "images/web/DSC09708.jpg"    // hàng 3
+  ],
 
   /* Ảnh tuỳ chọn, đường dẫn tính từ thư mục gốc. Để "" thì thiệp dùng tranh màu nước thay thế.
      Dùng bản đã nén trong images/web/ (ảnh dọc tỉ lệ 2:3), không dùng ảnh gốc 15-19 MB.
@@ -50,10 +54,10 @@ window.INVITE = {
      - groom, bride: ảnh chân dung chú rể, cô dâu cạnh phần hai họ.
      - trio: ba ảnh dọc trong phần Thư mời (cần đủ cả ba mới hiện). */
   photos: {
-    cover: "images/web/0.jpg",
+    cover: "images/web/DSC01184.jpg",
     main: "images/web/1.jpg",
     groom: "images/web/2.jpg",
-    bride: "images/web/3.jpg",
+    bride: "images/web/DSC09463.jpg",
     trio: ["images/web/4.jpg", "images/web/5.jpg", "images/web/6.jpg"]
   },
 

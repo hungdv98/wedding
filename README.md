@@ -37,7 +37,7 @@ Mở `config.js`:
 - `gallery`: danh sách đường dẫn ảnh, ví dụ `["images/1.jpg", "images/2.jpg"]`. Nên nén ảnh xuống dưới 300 KB mỗi tấm. Để `[]` thì mục Ảnh cưới tự ẩn.
 - `music`: tên file nhạc đặt cạnh các file html, ví dụ `"music.mp3"`. Để `""` thì không có nút nhạc.
 - `photos`: ảnh tuỳ chọn. `cover` phủ kín bìa (ảnh dọc, hai người ở nửa trên); `main` là ảnh lớn dưới dòng "Save the Date"; `groom`, `bride` là chân dung cạnh phần hai họ; `trio` là ba ảnh trong phần Thư mời (cần đủ cả ba). Để `""` thì thiệp dùng tranh màu nước thay thế.
-- Ảnh đang dùng: `images/web/0.jpg` (bìa), `1.jpg` (ảnh chính), `2.jpg` (chú rể), `3.jpg` (cô dâu), `4.jpg`–`6.jpg` (ba ảnh trong Thư mời). Đây là bản nén từ ảnh gốc: bìa rộng 1280 px, ảnh chính 1080 px, còn lại 720 px, JPEG chất lượng 82, đã bỏ EXIF. Ảnh gốc trong `images/` bị `.gitignore` loại khỏi repo.
+- Ảnh đang dùng (trong `images/web/`): `DSC01184.jpg` (bìa), `1.jpg` (ảnh chính), `2.jpg` (chú rể), `DSC09463.jpg` (cô dâu), `4.jpg`–`6.jpg` (ba ảnh trong Thư mời), và sáu ảnh album liệt kê trong `gallery`. Đây là bản nén từ ảnh gốc: bìa rộng 1280 px, ảnh chính và album 1080 px, còn lại 720 px, JPEG chất lượng 82, đã bỏ EXIF. Ảnh gốc trong `images/` bị `.gitignore` loại khỏi repo.
 - `quote`: câu trích viết tay dưới ngày cưới; `monogram`: chữ lồng trong ô vòm khi chưa có ảnh chính (để trống thì lấy chữ cái đầu của hai tên).
 - `sides.<bên>.schedule` (tuỳ chọn): lịch trình trong ngày, ví dụ `[{ time: "11h00", label: "Đón khách" }, { time: "11h30", label: "Khai tiệc" }]`.
 - Mời đích danh: thêm `?to=` vào link, ví dụ `.../nha-gai.html?to=Chú+Thím+Ba`.

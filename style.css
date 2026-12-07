@@ -154,13 +154,13 @@ h1:focus{outline:none}
 .cal .sun{color:var(--maroon)}
 .cal .d{position:relative;display:grid;place-content:center;min-height:46px;font-size:15.5px;font-weight:500;line-height:1.1}
 .cal .d small{display:block;font-size:9.5px;font-weight:400;color:#8A8A8A}
-.cal .on{color:#fff;font-weight:700}
+.cal .on{color:#fff;font-weight:700;font-size:17px}
 .cal .on small{color:#fff}
-.cal .on svg{position:absolute;z-index:-1;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-48%);color:var(--maroon)}
+.cal .on svg{position:absolute;z-index:-1;left:50%;top:50%;width:66px;height:66px;transform:translate(-50%,-47%);color:var(--maroon)}
 
 /* Album */
 .album{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.album button{padding:0;border:0;background:var(--blush-l);aspect-ratio:3/4;overflow:hidden}
+.album button{padding:0;border:0;background:var(--blush-l);aspect-ratio:2/3;overflow:hidden}
 .album img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .album button:hover img{transform:scale(1.04)}
 
