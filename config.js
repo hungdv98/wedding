@@ -34,7 +34,7 @@ window.INVITE = {
   },
 
   // Tên khách mặc định. Gửi riêng từng người bằng link: .../nha-trai.html?to=Anh+Nam
-  defaultGuest: "Bạn & người thương",
+  defaultGuest: "Quý khách",
 
   // Nhạc nền: đặt file cạnh các file html rồi ghi tên vào đây, ví dụ "music.mp3". Để "" nếu không dùng nhạc.
   music: "",

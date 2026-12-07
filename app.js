@@ -136,7 +136,7 @@ var guest = (new URLSearchParams(location.search).get("to") || "").trim().slice(
 var view = {
   first: first, second: second, guest: guest, event: S.event, venue: S.venue, closing: C.closing,
   hostFam: C.families[sideKey], otherFam: C.families[otherKey],
-  announce: "Gia đình " + C.families[sideKey].label.toLowerCase() + " trân trọng báo tin " + S.event.title.toLowerCase() + " của con chúng tôi",
+  announce: "Gia đình " + C.families[sideKey].label.toLowerCase() + " trân trọng báo tin " + S.event.title.toLowerCase() + " của",
   dateLong: D + " tháng " + M + " năm " + Y,
   clock: hh + " giờ" + (mi ? " " + pad(mi) : ""),
   dowName: DOW[dow], day: pad(D), monthName: "Tháng " + M, yearName: "Năm " + Y,
