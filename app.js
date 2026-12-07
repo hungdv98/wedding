@@ -7,88 +7,90 @@ var sideKey = document.body.getAttribute("data-side") === "bride" ? "bride" : "g
 if(!C || !C.sides || !C.sides[sideKey]){ document.body.textContent = "Thiếu config.js hoặc thiếu mục sides." + sideKey + " trong config.js."; return; }
 var S = C.sides[sideKey], otherKey = sideKey === "groom" ? "bride" : "groom", P = C.photos || {};
 
-/* ---------- Hình vẽ (SVG tự vẽ): cúc trắng, hoa năm cánh, lá ---------- */
+/* ---------- Hình vẽ (SVG tự vẽ): hoa màu nước, nét phác hoa tulip ----------
+   Bộ lọc "wc" làm mép hình loang như màu nước; "wash" tạo mảng màu loang rộng. */
 function ring(n, fn){ var s = ""; for(var i = 0; i < n; i++) s += fn((i * 360 / n).toFixed(1)); return s; }
-function leafAt(x, y, r, k, fill, o){ return '<path d="M0 0C14-20 46-22 64 0C46 16 14 16 0 0Z" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + k + ')" fill="' + fill + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
 function use(id, x, y, w){ return '<use href="#' + id + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '"/>'; }
-var ART = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
-+ '<symbol id="daisy" viewBox="-50 -50 100 100"><g fill="#fff" stroke="#D8D4CB" stroke-width=".9">' + ring(14, function(a){ return '<ellipse cy="-27" rx="6.6" ry="19" transform="rotate(' + a + ')"/>'; }) + '</g><circle r="11" fill="#E9B949"/><circle r="6.5" fill="#D9A02E"/></symbol>'
-+ '<symbol id="flower5" viewBox="-50 -50 100 100"><g fill="#fff" stroke="#E4DFD6">' + ring(5, function(a){ return '<ellipse cy="-23" rx="16" ry="23" transform="rotate(' + a + ')"/>'; }) + '</g><circle r="7.5" fill="#EFCB5B"/><g fill="#D9A02E">' + ring(7, function(a){ return '<circle cy="-11" r="1.6" transform="rotate(' + a + ')"/>'; }) + '</g></symbol>'
-+ '<symbol id="blossoms" viewBox="0 0 200 260"><g opacity=".88"><path d="M-4-6C40 40 62 110 52 232" stroke="#8C7B5E" stroke-width="2.5" fill="none" opacity=".45"/>'
-+   leafAt(28, 22, 52, 1.55, "#A9C18F", .7) + leafAt(86, 10, 78, 1.25, "#BFD0A8", .7) + leafAt(6, 104, 64, 1.6, "#9DB884", .65) + leafAt(58, 150, 98, 1.35, "#B7CBA0", .6) + leafAt(124, 34, 24, 1.05, "#C9D8B6", .7) + leafAt(22, 188, 84, 1.15, "#C9D8B6", .55)
-+   '<ellipse cx="152" cy="20" rx="7" ry="11" fill="#F6F4EE" stroke="#E4DFD6" transform="rotate(30 152 20)"/><ellipse cx="96" cy="176" rx="6" ry="10" fill="#F6F4EE" stroke="#E4DFD6" transform="rotate(-20 96 176)"/>'
-+   use("flower5", 28, 52, 96) + use("flower5", 104, 44, 62) + use("flower5", 6, 10, 58) + '</g></symbol>'
-+ '<symbol id="sprig" viewBox="0 0 160 220"><path d="M80 220C78 170 60 120 48 66M80 220C86 160 100 112 114 80M80 220C80 180 86 150 86 128M80 220C74 190 40 160 26 140" stroke="#5C7A4C" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-+   leafAt(72, 178, -150, .5, "#6E8E5C") + leafAt(88, 172, -30, .5, "#6E8E5C") + leafAt(68, 142, -160, .42, "#86A374")
-+   use("daisy", 10, 26, 78) + use("daisy", 86, 50, 58) + use("daisy", 66, 106, 42) + use("daisy", 8, 122, 36) + '</symbol>'
-+ '<symbol id="posy" viewBox="0 0 120 100">' + leafAt(16, 72, -150, .7, "#6E8E5C") + leafAt(98, 78, -20, .6, "#6E8E5C") + leafAt(60, 96, -90, .6, "#86A374")
-+   use("daisy", 16, 24, 56) + use("daisy", 58, 32, 50) + use("daisy", 38, 4, 46) + '</symbol>'
-+ '<symbol id="lf" viewBox="0 0 64 40"><path d="M0 22C14 2 46 0 64 22C46 38 14 38 0 22Z" fill="currentColor"/><path d="M4 22H58" stroke="rgba(0,0,0,.25)" fill="none"/></symbol>'
-+ '<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12.200 2 8.500 2 5.900 4 4 6.500 4c1.700 0 3.400.900 4.500 2.500C12.100 4.900 13.800 4 15.500 4 18 4 20 5.900 20 8.500c0 3.700-3 7-8 12.500z" fill="currentColor"/></symbol>'
+function leaf(x, y, r, k, fill){ return '<path d="M0 0C14-20 46-22 64 0C46 16 14 16 0 0Z" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + k + ')" fill="' + fill + '"/>'; }
+var petal = function(a){ return '<ellipse cy="-27" rx="19" ry="27" transform="rotate(' + a + ')"/>'; };
+var ART = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
++ '<filter id="wc" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.1"/></filter>'
++ '<filter id="wash" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="42" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="8"/></filter>'
++ '</defs>'
++ '<symbol id="wb" viewBox="-70 -70 140 140" overflow="visible"><g filter="url(#wc)"><g fill="#F2AFBE" opacity=".6">' + ring(5, petal) + '</g><g fill="#E98BA2" opacity=".34" transform="rotate(16) scale(.7)">' + ring(5, petal) + '</g><circle r="9" fill="#C9506C" opacity=".5"/></g>'
++   '<g fill="#8E2F47" opacity=".7">' + ring(8, function(a){ return '<circle cy="-13" r="1.5" transform="rotate(' + a + ')"/>'; }) + '</g></symbol>'
++ '<symbol id="wcl" viewBox="0 0 300 260" overflow="visible">'
++   '<g filter="url(#wash)" opacity=".85"><ellipse cx="120" cy="104" rx="104" ry="74" fill="#FADFE5"/><ellipse cx="204" cy="150" rx="74" ry="56" fill="#F6CCD5"/><ellipse cx="70" cy="170" rx="50" ry="40" fill="#FBE9EC"/></g>'
++   '<g filter="url(#wc)" opacity=".62">' + leaf(40, 150, -150, 1.1, "#BFCDB6") + leaf(214, 60, -30, 1.0, "#C8D4BF") + leaf(150, 206, 60, .9, "#BFCDB6") + leaf(252, 170, 20, .8, "#D3DCCB") + '</g>'
++   '<g filter="url(#wc)" fill="#EFA3B4" opacity=".6"><circle cx="246" cy="74" r="12"/><circle cx="52" cy="76" r="10"/><circle cx="116" cy="226" r="9"/></g>'
++   use("wb", 60, 44, 150) + use("wb", 170, 104, 104) + use("wb", 150, 14, 78) + '</symbol>'
++ '<symbol id="tulip" viewBox="0 0 120 262"><g fill="none" stroke="#D49AA7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
++   '<path d="M60 20C40 30 36 70 60 92C84 70 80 30 60 20Z"/><path d="M60 92C36 86 28 52 40 30C48 40 54 52 56 62"/><path d="M60 92C84 86 92 52 80 30C72 40 66 52 64 62"/>'
++   '<path d="M60 92C58 150 62 200 56 258"/><path d="M58 190C30 170 22 130 30 104C44 130 54 160 58 190Z"/><path d="M60 212C86 198 96 166 92 142C78 162 66 186 60 212Z"/></g></symbol>'
++ '<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.200 2 8.500 2 5.900 4 4 6.500 4c1.700 0 3.400.9 4.500 2.500C12.100 4.900 13.800 4 15.500 4 18 4 20 5.900 20 8.500c0 3.700-3 7-8 12.500z" fill="currentColor"/></symbol>'
 + '</svg>';
+var CL = '<svg class="DECO" viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/></svg>';
+var deco = function(cls){ return CL.replace("DECO", "deco " + cls); };
+var TULIP = function(cls){ return '<svg class="deco tulip' + (cls || "") + '" viewBox="0 0 120 262" aria-hidden="true"><use href="#tulip"/></svg>'; };
 
 var PAGE = ''
-+ '<div class="cover" id="cover"><div class="cv-card">'
-+   '<svg class="cv-fl tl" aria-hidden="true"><use href="#blossoms"/></svg><svg class="cv-fl br" aria-hidden="true"><use href="#blossoms"/></svg>'
-+   '<div class="cv-heart" aria-hidden="true"><svg><use href="#heart"/></svg></div>'
-+   '<p class="cv-names"><b data-t="first.name"></b><span>&amp;</span><b data-t="second.name"></b></p>'
-+   '<div class="cv-div" aria-hidden="true"><svg><use href="#heart"/></svg></div>'
-+   '<p class="cv-date" data-t="dateComma"></p>'
-+   '<p class="cv-kinh">Kính mời</p>'
-+   '<p class="cv-guest" data-t="guest"></p>'
-+   '<p class="cv-sub">đến dự buổi tiệc chung vui cùng gia đình</p>'
-+   '<button class="pill" id="open" type="button">Mở thiệp</button>'
++ '<div class="cover" id="cover"><div class="cv" id="cv">'
++   '<svg class="cv-art a" viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/></svg><svg class="cv-art b" viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/></svg><svg class="cv-art t" viewBox="0 0 120 262" aria-hidden="true"><use href="#tulip"/></svg>'
++   '<div class="cv-text">'
++     '<p class="caps">Trân trọng kính mời</p>'
++     '<p class="cv-guest" data-t="guest"></p>'
++     '<p class="caps" data-t="attend"></p>'
++     '<p class="cv-names"><b data-t="first.name"></b><b><i>&amp;</i><span data-t="second.name"></span></b></p>'
++   '</div>'
++   '<button class="pill" id="open" type="button">Xem thiệp</button>'
 + '</div></div>'
 + '<button class="music" id="music" type="button" aria-label="Nhạc nền" aria-pressed="false" hidden>'
 +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>'
 + '</button><audio id="bgm" loop preload="none"></audio>'
 + '<main class="card" id="card">'
-+   '<section class="sec hero">'
-+     '<div class="env" aria-hidden="true">'
-+       '<div class="env-shadow"></div><div class="env-flap"></div>'
-+       '<div class="env-ph a"></div><div class="env-ph b"></div>'
-+       '<div class="env-front"></div>'
-+       '<div class="env-seal"><span data-t="mono"></span></div>'
-+       '<svg class="env-sprig"><use href="#sprig"/></svg><svg class="env-posy"><use href="#posy"/></svg>'
-+     '</div>'
++   '<section class="sec std">' + deco("tr") + TULIP()
++     '<h2 lang="en">Save the Date</h2>'
 +     '<h1 tabindex="-1"><span data-t="first.name"></span> &amp; <span data-t="second.name"></span></h1>'
-+     '<p class="hero-date" data-t="dateDots"></p>'
-+     '<a class="cue" href="#lich" aria-label="Xem tiếp nội dung thiệp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>'
++     '<div id="main"></div>'
++     '<div class="when"><p class="l"><span data-t="clock"></span><span data-t="dowName"></span></p><p class="m" data-t="dayMonth"></p><p class="r"><span data-t="yy1"></span><span data-t="yy2"></span></p></div>'
++     '<p class="lunar" data-t="lunarP"></p>'
++     '<p class="quote" data-t="quote"></p>'
 +   '</section>'
-+   '<section class="panel calp" id="lich">'
-+     '<div class="calp-left" id="calp-left"><span data-t="dowName"></span><b data-t="day"></b><span class="clock" data-t="clock"></span></div>'
-+     '<div><p class="calp-month" data-t="monthDot"></p><div class="cal" id="cal" aria-hidden="true"></div></div>'
++   '<section class="sec fam">' + deco("bl")
++     '<div class="fam-row" data-who="first"></div><div class="fam-row flip" data-who="second"></div>'
 +   '</section>'
-+   '<section class="sec invite">'
-+     '<p class="caps">Trân trọng kính mời</p>'
-+     '<p class="script guest" data-t="guest"></p>'
-+     '<p class="caps" data-t="attend"></p>'
-+     '<div class="duo"><span class="script n1" data-t="first.name"></span><span class="script amp" aria-hidden="true">&amp;</span><span class="script n2" data-t="second.name"></span></div>'
-+     '<div class="portraits" id="portraits" hidden></div>'
-+     '<p class="quote" id="quote" data-t="quote"></p>'
++   '<section class="sec letter">' + deco("tr")
++     '<h2 class="head">Thư mời</h2>'
++     '<p class="caps" data-t="attendFull"></p>'
++     '<div class="trio" id="trio" hidden></div>'
++     '<p class="caps invite-top">Trân trọng kính mời</p>'
++     '<p class="guest" data-t="guest"></p>'
++     '<p class="caps">Tới dự bữa tiệc thân mật<br>chung vui cùng gia đình chúng tôi</p>'
 +   '</section>'
-+   '<section class="sec fams">'
-+     '<div><h3 data-t="hostFam.label"></h3><p data-t="hostFam.father"></p><p data-t="hostFam.mother"></p><p class="addr" data-t="hostFam.address"></p></div>'
-+     '<div><h3 data-t="otherFam.label"></h3><p data-t="otherFam.father"></p><p data-t="otherFam.mother"></p><p class="addr" data-t="otherFam.address"></p></div>'
-+   '</section>'
-+   '<section class="panel evp">'
++   '<section class="sec ev">' + TULIP(" r")
 +     '<h2 data-t="event.title"></h2>'
-+     '<p class="at">Vào lúc</p>'
-+     '<p class="time" data-t="timeDow"></p>'
-+     '<p class="date" data-t="dateSpaced"></p>'
-+     '<p class="lunar" data-t="lunar"></p>'
-+     '<p class="venue" data-t="venue.name"></p>'
++     '<p class="at">Được tổ chức vào lúc</p>'
++     '<div class="tri"><div><span data-t="clockH"></span><br><span data-t="dowName"></span></div><b data-t="day"></b><div><span data-t="monthName"></span><br><span data-t="yearName"></span></div></div>'
++     '<p class="lunar" data-t="lunarP"></p>'
++   '</section>'
++   '<section class="sec venue">'
++     '<p class="lbl">Địa điểm tổ chức</p>'
++     '<h2 data-t="venue.name"></h2>'
 +     '<p class="addr" data-t="venue.address"></p>'
-+     '<p class="acts"><a class="pill light" id="dir" target="_blank" rel="noopener">Xem chỉ đường</a><a class="pill line" id="ics" download="le-cuoi.ics">Lưu vào lịch</a></p>'
-+     '<a class="gcal" id="gcal" target="_blank" rel="noopener">hoặc mở bằng Google Calendar</a>'
++     '<p class="tags"><a class="tag" id="dir" target="_blank" rel="noopener">Xem chỉ đường</a><a class="tag" id="ics" download="le-cuoi.ics">Lưu vào lịch</a></p>'
 +     '<iframe class="map" id="map" title="Bản đồ địa điểm tổ chức" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
++     '<a class="gcal" id="gcal" target="_blank" rel="noopener">hoặc lưu bằng Google Calendar</a>'
++   '</section>'
++   '<div class="sched" id="sched" hidden></div>'
++   '<section class="sec month">' + deco("br")
++     '<p class="ttl" data-t="monthDot"></p><p class="sub" data-t="lunarYear"></p>'
++     '<div class="cal" id="cal" aria-hidden="true"></div>'
 +   '</section>'
 +   '<section class="sec">'
-+     '<h2 class="album-h">Album cưới</h2>'
++     '<h2 class="head left">Album ảnh cưới</h2>'
 +     '<div class="album" id="album"></div>'
 +   '</section>'
-+   '<section class="sec thanks">'
-+     '<svg viewBox="0 0 120 100" aria-hidden="true"><use href="#posy"/></svg>'
++   '<section class="sec end">' + deco("tl") + deco("br")
 +     '<p class="wish">Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi</p>'
 +     '<p class="script" data-t="closing"></p>'
 +   '</section>'
@@ -105,7 +107,7 @@ var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var pad = function(n){ return String(n).padStart(2, "0"); };
 var el = function(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
-var photo = function(src, alt){ var im = el("img"); im.src = src; im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; return im; };
+var photo = function(src, alt, cls){ var im = el("img", cls); im.src = src; im.alt = alt || ""; im.loading = "lazy"; im.decoding = "async"; return im; };
 var reduced = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* ---------- Ngày giờ (luôn theo giờ ghi trong config, không theo múi giờ người xem) ---------- */
@@ -144,27 +146,25 @@ function toLunar(d, mo, y){ var n = jd(d, mo, y), k = Math.floor((n - 2415021.07
   if(b11 - a11 > 365){ var lo = leapOffset(a11); if(diff >= lo){ lm = diff + 10; if(diff === lo) leap = 1; } }
   if(lm > 12) lm -= 12; if(lm >= 11 && diff < 4) ly -= 1;
   return { d: n - ms + 1, m: lm, y: ly, leap: leap }; }
+var CAN = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"], CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var LD = toLunar(D, M, Y), lunarYear = "Năm " + CAN[(LD.y + 6) % 10] + " " + CHI[(LD.y + 8) % 12];
 function lunarLine(){ if(S.event.lunarText) return S.event.lunarText;
-  var L = toLunar(D, M, Y), can = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"][(L.y + 6) % 10],
-      chi = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"][(L.y + 8) % 12];
-  return "Tức ngày " + L.d + " tháng " + L.m + (L.leap ? " nhuận" : "") + " năm " + can + " " + chi; }
+  return "Tức ngày " + LD.d + " tháng " + LD.m + (LD.leap ? " nhuận" : "") + " năm " + CAN[(LD.y + 6) % 10] + " " + CHI[(LD.y + 8) % 12]; }
 
-/* ---------- Đổ nội dung: con của nhà mời đứng trước, nhà mời đứng bên trái ---------- */
+/* ---------- Đổ nội dung: con của nhà mời đứng trước ---------- */
 var first = C[sideKey], second = C[otherKey];
 var guest = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 60) || C.defaultGuest;
 var initial = function(name){ var w = String(name).trim().split(/\s+/).pop() || ""; return w.charAt(0).toUpperCase(); };
+var mono = C.monogram || initial(first.name) + " & " + initial(second.name);
 var view = {
   first: first, second: second, guest: guest, event: S.event, venue: S.venue, closing: C.closing, quote: C.quote,
-  hostFam: C.families[sideKey], otherFam: C.families[otherKey],
-  mono: C.monogram || initial(first.name) + " " + initial(second.name),
-  attend: "tham dự tiệc mừng " + S.event.title.toLowerCase() + " của",
-  dateComma: D + " tháng " + M + ", " + Y,
-  dateDots: pad(D) + "." + pad(M) + "." + Y,
-  dateSpaced: pad(D) + " . " + pad(M) + " . " + Y,
-  monthDot: "Tháng " + M + "." + Y,
-  clock: pad(hh) + ":" + pad(mi),
-  timeDow: pad(hh) + " : " + pad(mi) + " , " + DOW[dow],
-  dowName: DOW[dow], day: pad(D), lunar: lunarLine()
+  attend: "tham dự " + S.event.title.toLowerCase() + " của",
+  attendFull: "Tham dự " + S.event.title.toLowerCase() + " của " + first.name + " & " + second.name,
+  clock: pad(hh) + ":" + pad(mi), clockH: pad(hh) + "h" + pad(mi),
+  dowName: DOW[dow], day: pad(D), dayMonth: pad(D) + "." + pad(M),
+  yy1: String(Y).slice(0, 2), yy2: String(Y).slice(2),
+  monthName: "Tháng " + pad(M), yearName: "Năm " + Y, monthDot: "Tháng " + M + " · " + Y,
+  lunarP: "(" + lunarLine() + ")", lunarYear: lunarYear
 };
 $$("[data-t]").forEach(function(n){
   var v = n.getAttribute("data-t").split(".").reduce(function(o, k){ return o == null ? o : o[k]; }, view);
@@ -172,24 +172,42 @@ $$("[data-t]").forEach(function(n){
 });
 document.title = "Thiệp cưới " + first.name + " & " + second.name;
 
-/* Ảnh tuỳ chọn (mục photos trong config.js). Không có ảnh thì dùng hình vẽ thay thế. */
+/* ---------- Ảnh tuỳ chọn (mục photos trong config.js). Không có ảnh thì dùng tranh màu nước thay thế. ---------- */
+var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/></svg>';
 (function(){
-  var env = P.envelope || [];
-  $$(".env-ph").forEach(function(box, i){
-    if(env[i]) box.appendChild(photo(env[i]));
-    else { box.classList.add("blank"); box.innerHTML = '<svg viewBox="-50 -50 100 100"><use href="#daisy"/></svg>'; } });
-  if(P.calendar){ var left = $("#calp-left"); left.textContent = ""; left.classList.add("photo"); left.appendChild(photo(P.calendar, "Ảnh cưới")); }
-  var a = P[sideKey], b = P[otherKey];
-  if(a && b){ var box = $("#portraits"), strip = el("div", "strip"); box.hidden = false;
-    box.appendChild(photo(a, first.name)); if(C.quote) strip.appendChild(el("p", "", C.quote)); box.appendChild(strip); box.appendChild(photo(b, second.name));
-    $("#quote").hidden = true; }
+  if(P.cover){ var cv = $("#cv"); cv.classList.add("has-photo"); $$(".cv-art", cv).forEach(function(a){ a.remove(); }); var im = photo(P.cover, "", "cv-photo"); im.loading = "eager"; cv.insertBefore(im, cv.firstChild); }
+  var main = $("#main");
+  if(P.main) main.appendChild(photo(P.main, first.name + " và " + second.name, "main-photo"));
+  else { main.className = "main-art"; main.innerHTML = CLUSTER + CLUSTER; main.appendChild(el("span", "", mono)); }
+  var trio = (P.trio || []).filter(Boolean);
+  if(trio.length === 3){ var t = $("#trio"); t.hidden = false; trio.forEach(function(src){ t.appendChild(photo(src, "Ảnh cưới")); }); }
 })();
 
-/* Lịch tháng, tuần bắt đầu từ thứ hai */
-(function(){ var cal = $("#cal"); ["T2","T3","T4","T5","T6","T7","CN"].forEach(function(t){ cal.appendChild(el("div", "dow", t)); });
+/* Hai họ: mỗi hàng một nhà, kèm ảnh (hoặc ô vòm màu nước) của cô dâu, chú rể */
+[[sideKey, first], [otherKey, second]].forEach(function(pair, i){
+  var key = pair[0], person = pair[1], fam = C.families[key], row = $$(".fam-row")[i];
+  var text = el("div", "fam-text"), pic = el("div", "fam-pic"), who = el("div", "who");
+  text.appendChild(el("h3", "", fam.label));
+  [fam.father, fam.mother].forEach(function(n){ if(n) text.appendChild(el("p", "", n)); });
+  if(fam.address) text.appendChild(el("p", "addr", fam.address));
+  who.appendChild(el("small", "", key === "groom" ? "Chú rể" : "Cô dâu")); who.appendChild(el("b", "", person.name));
+  if(P[key]){ pic.appendChild(photo(P[key], person.name)); text.appendChild(who); }
+  else { pic.classList.add("blank"); pic.innerHTML = CLUSTER; pic.appendChild(who); }
+  row.appendChild(text); row.appendChild(pic);
+});
+
+/* Lịch tháng có ngày âm, tuần bắt đầu từ thứ hai */
+(function(){ var cal = $("#cal"); ["T2","T3","T4","T5","T6","T7","CN"].forEach(function(t, i){ cal.appendChild(el("div", "dow" + (i === 6 ? " sun" : ""), t)); });
   var lead = (new Date(Date.UTC(Y, M - 1, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(Y, M, 0)).getUTCDate(), i;
   for(i = 0; i < lead; i++) cal.appendChild(el("div"));
-  for(i = 1; i <= days; i++) cal.appendChild(el("div", i === D ? "on" : "", i)); })();
+  for(i = 1; i <= days; i++){ var L = toLunar(i, M, Y), c = el("div", "d" + (i === D ? " on" : "") + ((lead + i) % 7 === 0 ? " sun" : ""), i);
+    c.appendChild(el("small", "", L.d === 1 || i === 1 ? L.d + "/" + L.m : L.d));
+    if(i === D) c.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>');
+    cal.appendChild(c); } })();
+
+/* Lịch trình trong ngày (tuỳ chọn): sides.<bên>.schedule = [{ time: "11h00", label: "Đón khách" }, ...] */
+(function(){ var list = S.schedule || [], box = $("#sched"); if(!list.length) return; box.hidden = false;
+  list.forEach(function(it){ var d = el("div"); d.appendChild(el("b", "", it.time)); d.appendChild(el("span", "", it.label)); box.appendChild(d); }); })();
 
 /* Lưu vào lịch: file .ics cho lịch của máy, và liên kết Google Calendar */
 (function(){ if(isNaN(start)) { $("#ics").hidden = true; $("#gcal").hidden = true; return; }
@@ -209,12 +227,6 @@ $("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
 /* ---------- Bìa và nhạc ---------- */
 var cover = $("#cover"), card = $("#card"), bgm = $("#bgm"), musicBtn = $("#music"), wasPlaying = false;
 card.inert = true;
-(function(){ for(var i = 0; i < (reduced ? 5 : 11); i++){ var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), dur = 9 + Math.random() * 9;
-    s.setAttribute("class", "leaf"); s.setAttribute("viewBox", "0 0 64 40"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<use href="#lf"/>';
-    s.style.left = Math.random() * 100 + "%"; s.style.setProperty("--dx", (Math.random() * 30 - 15) + "vw"); s.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
-    s.style.animationDuration = dur + "s"; s.style.animationDelay = (-Math.random() * dur) + "s"; s.style.scale = 0.6 + Math.random() * 0.8;
-    if(reduced){ s.style.top = (8 + Math.random() * 80) + "%"; s.style.rotate = (Math.random() * 360) + "deg"; }
-    cover.insertBefore(s, cover.firstChild); } })();
 function setMusic(on){ if(on){ var p = bgm.play(); if(p) p.catch(function(){ setMusic(false); }); } else bgm.pause();
   musicBtn.classList.toggle("on", on); musicBtn.setAttribute("aria-pressed", on); }
 if(C.music){ bgm.src = C.music; bgm.addEventListener("error", function(){ musicBtn.hidden = true; });
@@ -225,14 +237,14 @@ $("#open").addEventListener("click", function(){
   cover.classList.add("open"); document.body.classList.remove("locked"); card.inert = false;
   if(C.music){ musicBtn.hidden = false; setMusic(true); }
   $("h1").focus({ preventScroll: true });
-  setTimeout(function(){ cover.hidden = true; }, reduced ? 350 : 1000);
+  setTimeout(function(){ cover.hidden = true; }, reduced ? 350 : 950);
 });
 
 /* ---------- Album: bấm để xem lớn, vuốt hoặc phím mũi tên để chuyển ảnh ---------- */
 var pics = C.gallery || [], album = $("#album"), cur = 0, box = $("#box"), x0 = null, swiped = false;
 function show(i){ cur = (i + pics.length) % pics.length; $("#box-img").src = pics[cur]; $("#box-img").alt = "Ảnh cưới " + (cur + 1);
   $("#box-count").textContent = (cur + 1) + " / " + pics.length; new Image().src = pics[(cur + 1) % pics.length]; }
-/* Chưa có ảnh trong config.js thì ẩn cả mục Album cưới */
+/* Chưa có ảnh trong config.js thì ẩn cả mục Album */
 if(!pics.length) album.closest("section").hidden = true;
 pics.forEach(function(src, i){ var b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
   b.appendChild(photo(src, "Ảnh cưới " + (i + 1))); b.addEventListener("click", function(){ show(i); box.showModal(); }); album.appendChild(b); });

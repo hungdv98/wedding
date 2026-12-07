@@ -39,19 +39,27 @@ window.INVITE = {
   // Nhạc nền: đặt file cạnh các file html rồi ghi tên vào đây, ví dụ "music.mp3". Để "" nếu không dùng nhạc.
   music: "",
 
-  // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Ảnh đầu tiên hiển thị lớn. Để [] thì mục Ảnh cưới tự ẩn.
+  // Ảnh cưới, ví dụ: ["images/1.jpg", "images/2.jpg"]. Để [] thì mục Album tự ẩn.
   gallery: [],
 
-  /* Ảnh tuỳ chọn, đường dẫn tính từ thư mục gốc, ví dụ "images/co-dau.jpg". Để "" thì thiệp dùng hình vẽ thay thế.
-     - envelope: hai ảnh dọc ló ra khỏi phong bì ở màn đầu.
-     - calendar: ảnh dọc cạnh lịch tháng (thay cho ô ngày lớn).
-     - bride, groom: ảnh chân dung cô dâu, chú rể trong phần lời mời (cần đủ cả hai mới hiện). */
-  photos: { envelope: ["", ""], calendar: "", bride: "", groom: "" },
+  /* Ảnh tuỳ chọn, đường dẫn tính từ thư mục gốc. Để "" thì thiệp dùng tranh màu nước thay thế.
+     Dùng bản đã nén trong images/web/ (ảnh dọc tỉ lệ 2:3), không dùng ảnh gốc 15-19 MB.
+     - cover: ảnh dọc phủ kín bìa (hai người đứng ở nửa trên, nửa dưới sẽ bị nền hồng che dần).
+     - main: ảnh dọc lớn dưới dòng "Save the Date".
+     - groom, bride: ảnh chân dung chú rể, cô dâu cạnh phần hai họ.
+     - trio: ba ảnh dọc trong phần Thư mời (cần đủ cả ba mới hiện). */
+  photos: {
+    cover: "images/web/0.jpg",
+    main: "images/web/1.jpg",
+    groom: "images/web/2.jpg",
+    bride: "images/web/3.jpg",
+    trio: ["images/web/4.jpg", "images/web/5.jpg", "images/web/6.jpg"]
+  },
 
-  // Câu trích ngắn dưới tên hai người (xuống dòng bằng \n). Để "" nếu không dùng.
+  // Câu trích viết tay dưới ngày cưới (xuống dòng bằng \n). Để "" nếu không dùng.
   quote: "",
 
-  // Chữ lồng trên con dấu phong bì. Để "" thì tự lấy chữ cái đầu của hai tên, ví dụ "H L".
+  // Chữ lồng trong ô vòm khi chưa có ảnh chính. Để "" thì tự lấy chữ cái đầu của hai tên, ví dụ "H & L".
   monogram: "",
 
   closing: "Rất hân hạnh được đón tiếp!"
