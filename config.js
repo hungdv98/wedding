@@ -21,11 +21,12 @@ window.INVITE = {
      - datetime: giờ Việt Nam, giữ nguyên đuôi +07:00. Thứ, lịch tháng và ngày âm được tính tự động.
      - lunarText: để trống thì tự tính âm lịch; điền chữ nếu muốn ghi theo ý mình.
      - hours: thời lượng dự kiến, dùng khi khách lưu vào lịch.
+     - venue.name: thêm \n để tách hai dòng, ví dụ "Trung tâm tiệc cưới\nCTM Palace"; dòng đầu luôn nằm trên một dòng.
      - mapQuery: chuỗi tìm trên Google Maps, là tên địa điểm thật hoặc toạ độ "21.0287,105.8523". */
   sides: {
     groom: { // nha-trai.html
       event: { title: "Lễ thành hôn", datetime: "2027-01-02T11:00:00+07:00", lunarText: "", hours: 3 },
-      venue: { name: "Trung tâm tiệc cưới CTM Palace", address: "Tầng 4, 131 Nguyễn Phong Sắc, phường Nghĩa Đô, Hà Nội", mapQuery: "Tầng 4, 131 Nguyễn Phong Sắc, phường Nghĩa Đô, Hà Nội" }
+      venue: { name: "Trung tâm tiệc cưới\nCTM Palace", address: "Tầng 4, 131 Nguyễn Phong Sắc, phường Nghĩa Đô, Hà Nội", mapQuery: "Tầng 4, 131 Nguyễn Phong Sắc, phường Nghĩa Đô, Hà Nội" }
     },
     bride: { // nha-gai.html
       event: { title: "Lễ vu quy", datetime: "2027-01-01T10:30:00+07:00", lunarText: "", hours: 3 },

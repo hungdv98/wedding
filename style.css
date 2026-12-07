@@ -28,7 +28,8 @@ h1:focus{outline:none}
 .cv{position:relative;width:min(100%,var(--w));height:100%;overflow:hidden;color:#FBF3EC;
   background:linear-gradient(180deg,#F6EEEE 0%,#F0DCE0 26%,#D49AA6 48%,var(--rose) 72%)}
 .cv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.cv.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(181,103,122,0) 38%,rgba(181,103,122,.78) 68%,var(--rose) 92%)}
+/* Có ảnh bìa: lớp hồng chỉ là màn mỏng trong suốt, ảnh vẫn nhìn xuyên qua tới đáy */
+.cv.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(181,103,122,0) 45%,rgba(181,103,122,.2) 100%)}
 .cv-art{position:absolute;pointer-events:none;overflow:visible}
 .cv-art.a{top:-4%;right:-22%;width:92%}
 .cv-art.b{top:22%;left:-38%;width:70%;transform:rotate(200deg);opacity:.8}
@@ -37,7 +38,12 @@ h1:focus{outline:none}
 .cover.open .cv-text{transform:translateY(-14px);opacity:0}
 /* Màn hồng phía sau chữ: chữ kem luôn nằm trên nền hồng đất, dù màn hình cao hay thấp, có ảnh hay không */
 .cv-text::before{content:"";position:absolute;z-index:-1;inset:-110px -30px -220px;background:linear-gradient(180deg,rgba(181,103,122,0) 0,rgba(181,103,122,.82) 100px,var(--rose) 190px)}
-.cv-text .caps{color:var(--ink);font-weight:500;letter-spacing:.2em}
+.cv.has-photo .cv-text::before{inset:-150px -30px -220px;background:linear-gradient(180deg,rgba(181,103,122,0) 0,rgba(181,103,122,.45) 150px,rgba(181,103,122,.6) 280px,rgba(181,103,122,.7) 100%)}
+.cv.has-photo .cv-guest,.cv.has-photo .cv-names{text-shadow:0 0 3px rgba(74,18,34,.7),0 1px 10px rgba(74,18,34,.65),0 2px 22px rgba(74,18,34,.45)}
+/* Chữ nhỏ và dấu & chuyển sang màu kem khi có ảnh: mực đen sẽ chìm vào vùng tối của ảnh (ví dụ bộ vest) */
+.cv.has-photo .cv-text .caps{color:#FBF3EC;font-weight:700;letter-spacing:.16em;text-shadow:0 0 1px rgb(52,12,22),0 0 2px rgb(52,12,22),0 0 4px rgba(52,12,22,.95),0 0 8px rgba(52,12,22,.8),0 0 13px rgba(52,12,22,.6)}
+.cv.has-photo .cv-names i{color:#F6DDE2;text-shadow:inherit}
+.cv-text .caps{color:#0E0E0E;font-weight:600;letter-spacing:.2em}
 .cv-guest{margin:6px 0 10px;font:600 25px/1.25 var(--disp);overflow-wrap:anywhere;text-shadow:0 1px 10px rgba(99,23,43,.35)}
 .cv-names{margin-top:12px;font:500 clamp(40px,12.6vw,54px)/1.1 var(--disp);text-shadow:0 1px 12px rgba(99,23,43,.3)}
 .cv-names b{display:block;font-weight:500}
@@ -51,9 +57,9 @@ h1:focus{outline:none}
   .cv .pill{bottom:calc(28px + env(safe-area-inset-bottom))}
   .cv-names{font-size:clamp(34px,10.6vw,44px)}
 }
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 34px;border:0;border-radius:999px;background:#B9616F;color:#fff;
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 34px;border:0;border-radius:999px;background:#A84F5F;color:#fff;
   font:600 14px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px rgba(99,23,43,.35);transition:background .2s,transform .15s}
-.pill:hover{background:#C36D7B}
+.pill:hover{background:#9A4353}
 .pill:active{transform:translateX(-50%) translateY(1px)}
 
 /* ---------- Thiệp ---------- */
@@ -127,6 +133,9 @@ h1:focus{outline:none}
 .venue{margin-left:16px;margin-right:16px;padding:62px 16px 18px;border-radius:200px 200px 14px 14px;background:var(--blush)}
 .venue .lbl{font:400 38px/1.1 var(--script)}
 .venue h2{margin:8px 0 4px;font:700 25px/1.2 var(--disp);letter-spacing:.05em;text-transform:uppercase;text-wrap:balance}
+/* Tên địa điểm hai dòng (dùng \n trong config): dòng đầu nhỏ hơn và không bao giờ bị ngắt giữa chừng */
+.venue h2 span{display:block}
+.venue h2 .kind{font-size:clamp(15px,4.9vw,19px);letter-spacing:.09em;white-space:nowrap}
 .venue .addr{font-size:13.5px;font-style:italic;text-wrap:balance}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .tag{display:inline-flex;align-items:center;min-height:38px;padding:6px 16px;border:1px solid var(--ink);border-radius:4px;background:#fff;font:700 11.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}

@@ -65,7 +65,7 @@ var PAGE = ''
 +     '<div class="trio" id="trio" hidden></div>'
 +     '<p class="caps invite-top">Trân trọng kính mời</p>'
 +     '<p class="guest" data-t="guest"></p>'
-+     '<p class="caps">Tới dự bữa tiệc thân mật<br>chung vui cùng gia đình chúng tôi</p>'
++     '<p class="caps">Tới dự bữa cơm thân mật<br>chung vui cùng gia đình chúng tôi</p>'
 +   '</section>'
 +   '<section class="sec ev">' + TULIP(" r")
 +     '<h2 data-t="event.title"></h2>'
@@ -171,6 +171,10 @@ $$("[data-t]").forEach(function(n){
   if(v == null || v === "") n.hidden = true; else n.textContent = v;
 });
 document.title = "Thiệp cưới " + first.name + " & " + second.name;
+/* Tên địa điểm: "\n" trong config tách thành hai dòng; dòng đầu là loại địa điểm, dòng sau là tên riêng */
+var venueFlat = String(S.venue.name).replace(/\s*\n\s*/g, " ");
+(function(){ var h = $(".venue h2"), lines = String(S.venue.name).split("\n"); if(lines.length < 2) return; h.textContent = "";
+  lines.forEach(function(t, i){ h.appendChild(el("span", i === 0 ? "kind" : "", t.trim())); }); })();
 
 /* ---------- Ảnh tuỳ chọn (mục photos trong config.js). Không có ảnh thì dùng tranh màu nước thay thế. ---------- */
 var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/></svg>';
@@ -211,7 +215,7 @@ var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/><
 
 /* Lưu vào lịch: file .ics cho lịch của máy, và liên kết Google Calendar */
 (function(){ if(isNaN(start)) { $("#ics").hidden = true; $("#gcal").hidden = true; return; }
-  var end = start + (S.event.hours || 3) * 3600000, where = S.venue.name + ", " + S.venue.address, what = S.event.title + " " + first.name + " & " + second.name;
+  var end = start + (S.event.hours || 3) * 3600000, where = venueFlat + ", " + S.venue.address, what = S.event.title + " " + first.name + " & " + second.name;
   var stamp = function(ms){ return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
   var esc = function(t){ return String(t).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n"); };
   var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//thiep-cuoi//VI", "BEGIN:VEVENT", "UID:" + stamp(start) + "-" + sideKey + "@thiep-cuoi",
@@ -220,7 +224,7 @@ var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/><
   $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(what) + "&dates=" + stamp(start) + "/" + stamp(end) + "&location=" + encodeURIComponent(where); })();
 
 /* Bản đồ */
-var q = encodeURIComponent(S.venue.mapQuery || S.venue.name + ", " + S.venue.address);
+var q = encodeURIComponent(S.venue.mapQuery || venueFlat + ", " + S.venue.address);
 $("#map").src = "https://maps.google.com/maps?q=" + q + "&z=15&ie=UTF8&output=embed";
 $("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
 
