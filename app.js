@@ -277,9 +277,11 @@ $("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
 /* ---------- Bìa và nhạc ---------- */
 var cover = $("#cover"), card = $("#card"), bgm = $("#bgm"), musicBtn = $("#music"), wasPlaying = false;
 card.inert = true;
-function setMusic(on){ if(on){ var p = bgm.play(); if(p) p.catch(function(){ setMusic(false); }); } else bgm.pause();
-  musicBtn.classList.toggle("on", on); musicBtn.setAttribute("aria-pressed", on); }
+/* Nút nhạc luôn phản ánh trạng thái thật của trình phát (kể cả khi bị dừng từ tai nghe, cuộc gọi hay trình duyệt chặn phát) */
+function syncMusic(){ var on = !bgm.paused; musicBtn.classList.toggle("on", on); musicBtn.setAttribute("aria-pressed", on); musicBtn.title = on ? "Tắt nhạc" : "Bật nhạc"; }
+function setMusic(on){ if(on){ var p = bgm.play(); if(p) p.catch(syncMusic); } else bgm.pause(); }
 if(C.music){ bgm.src = C.music; bgm.addEventListener("error", function(){ musicBtn.hidden = true; });
+  bgm.addEventListener("play", syncMusic); bgm.addEventListener("pause", syncMusic); syncMusic();
   musicBtn.addEventListener("click", function(){ setMusic(bgm.paused); });
   /* Rời tab hoặc khoá máy thì dừng nhạc, quay lại thì phát tiếp */
   document.addEventListener("visibilitychange", function(){ if(document.hidden){ wasPlaying = !bgm.paused; if(wasPlaying) setMusic(false); } else if(wasPlaying) setMusic(true); }); }

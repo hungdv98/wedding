@@ -38,7 +38,7 @@ window.INVITE = {
   defaultGuest: "Quý khách",
 
   // Nhạc nền: đặt file cạnh các file html rồi ghi tên vào đây, ví dụ "music.mp3". Để "" nếu không dùng nhạc.
-  music: "",
+  music: "motnha.mp3",
 
   // Album ảnh cưới: hai ảnh một hàng, theo đúng thứ tự liệt kê. Để [] thì mục Album tự ẩn.
   gallery: [

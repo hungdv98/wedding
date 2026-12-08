@@ -11,6 +11,7 @@ index.html      chỉ chuyển hướng sang nha-trai.html
 config.js       toàn bộ nội dung, dùng chung cho cả hai bản
 app.js          khung trang + mã xử lý, dùng chung
 style.css       giao diện, dùng chung
+favicon.svg     biểu tượng trên tab trình duyệt: chữ Hỷ trong hình tròn đỏ (kèm favicon-48.png, apple-touch-icon.png)
 images/         share-nha-trai.jpg, share-nha-gai.jpg (ảnh xem trước khi chia sẻ) và ảnh cưới tự thêm
 ```
 
