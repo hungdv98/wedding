@@ -1,11 +1,13 @@
-/* Thiệp cưới: mã dùng chung cho nha-trai.html và nha-gai.html.
-   Bên nào được chọn bởi thuộc tính data-side trên <body> ("groom" hoặc "bride"). */
+/* Thiệp cưới: mã dùng chung cho mọi bản thiệp (nha-trai.html, nha-gai.html, nha-gai-ngay.html).
+   Bên nào được chọn bởi thuộc tính data-side trên <body> ("groom" hoặc "bride").
+   Thêm data-time="off" trên <body> thì bản đó chỉ ghi ngày, không ghi giờ. */
 (function(){
 "use strict";
 var C = window.INVITE;
 var sideKey = document.body.getAttribute("data-side") === "bride" ? "bride" : "groom";
 if(!C || !C.sides || !C.sides[sideKey]){ document.body.textContent = "Thiếu config.js hoặc thiếu mục sides." + sideKey + " trong config.js."; return; }
 var S = C.sides[sideKey], otherKey = sideKey === "groom" ? "bride" : "groom", P = C.photos || {};
+var showTime = document.body.getAttribute("data-time") !== "off";
 
 /* ---------- Hình vẽ (SVG tự vẽ): hoa màu nước, nét phác hoa tulip ----------
    Bộ lọc "wc" làm mép hình loang như màu nước; "wash" tạo mảng màu loang rộng. */
@@ -69,8 +71,8 @@ var PAGE = ''
 +   '</section>'
 +   '<section class="sec ev">' + TULIP(" r")
 +     '<h2 data-t="event.title"></h2>'
-+     '<p class="at">Được tổ chức vào lúc</p>'
-+     '<div class="tri"><div><span data-t="clockH"></span><br><span data-t="dowName"></span></div><b data-t="day"></b><div><span data-t="monthName"></span><br><span data-t="yearName"></span></div></div>'
++     '<p class="at" data-t="atLine"></p>'
++     '<div class="tri"><div><span data-t="clockH"></span><span data-t="dowName"></span></div><b data-t="day"></b><div><span data-t="monthName"></span><span data-t="yearName"></span></div></div>'
 +     '<p class="lunar" data-t="lunarP"></p>'
 +   '</section>'
 +   '<section class="sec venue">'
@@ -176,7 +178,9 @@ var view = {
   first: first, second: second, guest: guest, event: S.event, venue: S.venue, closing: C.closing, quote: C.quote,
   attend: "tham dự " + S.event.title.toLowerCase() + " của",
   attendFull: "Tham dự " + S.event.title.toLowerCase() + " của " + first.name + " & " + second.name,
-  clock: pad(hh) + ":" + pad(mi), clockH: pad(hh) + "h" + pad(mi),
+  /* Bản không ghi giờ: để rỗng thì các ô giờ tự ẩn */
+  clock: showTime ? pad(hh) + ":" + pad(mi) : "", clockH: showTime ? pad(hh) + "h" + pad(mi) : "",
+  atLine: showTime ? "Được tổ chức vào lúc" : "Được tổ chức vào ngày",
   dowName: DOW[dow], day: pad(D), dayMonth: pad(D) + "." + pad(M),
   yy1: String(Y).slice(0, 2), yy2: String(Y).slice(2),
   monthName: "Tháng " + pad(M), yearName: "Năm " + Y, monthDot: "Tháng " + M + " · " + Y,
@@ -226,7 +230,7 @@ var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/><
     cal.appendChild(c); } })();
 
 /* Lịch trình trong ngày (tuỳ chọn): sides.<bên>.schedule = [{ time: "11h00", label: "Đón khách" }, ...] */
-(function(){ var list = S.schedule || [], box = $("#sched"); if(!list.length) return; box.hidden = false;
+(function(){ var list = S.schedule || [], box = $("#sched"); if(!list.length || !showTime) return; box.hidden = false;
   list.forEach(function(it){ var d = el("div"); d.appendChild(el("b", "", it.time)); d.appendChild(el("span", "", it.label)); box.appendChild(d); }); })();
 
 /* Lưu vào lịch: file .ics cho lịch của máy, và liên kết Google Calendar */
@@ -234,10 +238,14 @@ var CLUSTER = '<svg viewBox="0 0 300 260" aria-hidden="true"><use href="#wcl"/><
   var end = start + (S.event.hours || 3) * 3600000, where = venueFlat + ", " + S.venue.address, what = S.event.title + " " + first.name + " & " + second.name;
   var stamp = function(ms){ return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
   var esc = function(t){ return String(t).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n"); };
-  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//thiep-cuoi//VI", "BEGIN:VEVENT", "UID:" + stamp(start) + "-" + sideKey + "@thiep-cuoi",
-    "DTSTAMP:" + stamp(Date.now()), "DTSTART:" + stamp(start), "DTEND:" + stamp(end), "SUMMARY:" + esc(what), "LOCATION:" + esc(where), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  /* Bản không ghi giờ: sự kiện cả ngày (chỉ có ngày, không có giờ) */
+  var ymd = function(ms){ var d = new Date(ms); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); };
+  var day0 = ymd(Date.UTC(Y, M - 1, D)), day1 = ymd(Date.UTC(Y, M - 1, D + 1));
+  var dt = showTime ? ["DTSTART:" + stamp(start), "DTEND:" + stamp(end)] : ["DTSTART;VALUE=DATE:" + day0, "DTEND;VALUE=DATE:" + day1];
+  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//thiep-cuoi//VI", "BEGIN:VEVENT", "UID:" + stamp(start) + "-" + sideKey + (showTime ? "" : "-ngay") + "@thiep-cuoi",
+    "DTSTAMP:" + stamp(Date.now()), dt[0], dt[1], "SUMMARY:" + esc(what), "LOCATION:" + esc(where), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   $("#ics").href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(what) + "&dates=" + stamp(start) + "/" + stamp(end) + "&location=" + encodeURIComponent(where); })();
+  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(what) + "&dates=" + (showTime ? stamp(start) + "/" + stamp(end) : day0 + "/" + day1) + "&location=" + encodeURIComponent(where); })();
 
 /* Bản đồ */
 var q = encodeURIComponent(S.venue.mapQuery || venueFlat + ", " + S.venue.address);
@@ -260,7 +268,7 @@ $("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + q;
     var name = form.elements.name.value.trim(), yes = form.elements.attend.value === "yes";
     if(!name){ form.elements.name.focus(); return; }
     if(!url){ msg.textContent = "Chưa gửi đi: thiếu rsvpEndpoint trong config.js."; return; }
-    var data = { type: "rsvp", side: C.families[sideKey].label, name: name.slice(0, 60), attend: yes ? "yes" : "no", guests: yes ? +sel.value : 0 };
+    var data = { type: "rsvp", side: C.families[sideKey].label + (showTime ? "" : " (không giờ)"), name: name.slice(0, 60), attend: yes ? "yes" : "no", guests: yes ? +sel.value : 0 };
     btn.disabled = true; btn.textContent = "Đang gửi…"; msg.textContent = "";
     /* text/plain để trình duyệt không gửi yêu cầu preflight mà Apps Script không trả lời */
     fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })

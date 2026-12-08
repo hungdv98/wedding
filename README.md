@@ -7,6 +7,7 @@ Trang một cột, chủ đề tranh hoa màu nước trên nền trắng, đi�
 ```
 nha-trai.html   bản mời khách nhà trai  (body data-side="groom")
 nha-gai.html    bản mời khách nhà gái   (body data-side="bride")
+nha-gai-ngay.html  bản nhà gái chỉ ghi ngày, không ghi giờ   (thêm data-time="off")
 index.html      chỉ chuyển hướng sang nha-trai.html
 config.js       toàn bộ nội dung, dùng chung cho cả hai bản
 app.js          khung trang + mã xử lý, dùng chung
@@ -27,6 +28,8 @@ Hai file html chỉ khác nhau ở `data-side` và các thẻ `<meta>` chia sẻ
 | Câu báo tin | "Gia đình nhà trai trân trọng báo tin lễ thành hôn..." | "Gia đình nhà gái trân trọng báo tin lễ vu quy..." |
 
 Tên buổi lễ trong câu báo tin lấy từ `event.title` của từng bên. Nếu hai nhà tổ chức chung một buổi, điền cùng ngày giờ và địa điểm cho cả hai mục.
+
+Bản `nha-gai-ngay.html` giống hệt `nha-gai.html` (cùng lấy dữ liệu từ `sides.bride`), chỉ khác là mọi chỗ ghi giờ đều ẩn: hàng ngày giờ dưới "Save the Date", khối buổi lễ (dòng chữ đổi thành "Được tổ chức vào ngày"), lịch trình trong ngày, và "Lưu vào lịch" tạo sự kiện cả ngày. Muốn một bản không giờ cho nhà trai thì chép `nha-trai.html` và thêm `data-time="off"` vào thẻ `<body>`.
 
 ## Sửa nội dung
 
